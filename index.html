@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Jurusan Teknik Elektro - Universitas Sam Ratulangi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 -->
+    <link href="[cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css)" rel="stylesheet">
+    <!-- Font Google -->
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap)" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css)">
+    <!-- AOS -->
+    <link rel="stylesheet" href="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css)"/>
+
+    <style>
+        :root {
+            --primary: #0A2E5D;
+            --accent: #F4B400;
+            --light: #FFFFFF;
+            --dark: #020b19;
+            --bg-section: #f5f7fb;
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', 'Montserrat', sans-serif;
+            background-color: var(--bg-section);
+            color: #1f2933;
+            overflow-x: hidden;
+            transition: background-color .3s ease, color .3s ease;
+        }
+
+        body.dark-mode {
+            background-color: #050816;
+            color: #e5e7eb;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top, #113a70, #020b19);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: #fff;
+        }
+
+        .loader-logo {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            border-width: .35rem;
+            border-top-color: var(--accent);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(10,46,93,0.96);
+            backdrop-filter: blur(12px);
+        }
+
+        .navbar-brand span {
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .navbar-nav .nav-link {
+            color: #e5e7eb !important;
+            font-weight: 500;
+            position: relative;
+            padding-right: 1rem !important;
+            padding-left: 1rem !important;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width .3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 60%;
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* Dark mode toggle */
+        .toggle-dark {
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 6px 10px;
+            color: #f9fafb;
+            font-size: .85rem;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            cursor: pointer;
+            transition: background-color .3s ease, color .3s ease, border .3s ease;
+        }
+
+        .toggle-dark i {
+            font-size: 1rem;
+        }
+
+        .toggle-dark:hover {
+            background-color: rgba(255,255,255,0.08);
+        }
+
+        body.dark-mode .navbar {
+            background: rgba(5,10,25,0.98);
+        }
+
+        body.dark-mode .toggle-dark {
+            border-color: rgba(148,163,184,0.5);
+        }
+
+        /* Hero */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            color: #f9fafb;
+            background: radial-gradient(circle at top, rgba(244,180,0,0.18), transparent 60%),
+            linear-gradient(135deg, #050816 0%, #102a43 55%, #0A2E5D 100%);
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            background-image:
+                    radial-gradient(circle at 0 0, rgba(244,180,0,0.12) 0, transparent 45%),
+                    radial-gradient(circle at 100% 100%, rgba(59,130,246,0.16) 0, transparent 55%);
+            opacity: .9;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 4vw, 3.4rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            max-width: 520px;
+        }
+
+        .hero-buttons .btn {
+            border-radius: 999px;
+            padding: .75rem 1.8rem;
+            font-weight: 600;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--accent), #ffd75a);
+            border: none;
+            color: #1f2933;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+        }
+
+        .btn-primary-custom:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-custom {
+            border-radius: 999px;
+            border: 1px solid rgba(249,250,251,0.7);
+            color: #f9fafb;
+        }
+
+        .btn-outline-custom:hover {
+            background-color: rgba(15,23,42,0.55);
+            color: #fff;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .35rem .8rem;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.65);
+            border: 1px solid rgba(148,163,184,0.3);
+            font-size: .8rem;
+        }
+
+        .hero-badge i {
+            color: var(--accent);
+        }
+
+        .hero-image-card {
+            position: relative;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(15,23,42,0.6);
+            transform: translateY(0);
+            transition: transform .4s ease, box-shadow .4s ease;
+        }
+
+        .hero-image-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 35px 80px rgba(15,23,42,0.8);
+        }
+
+        .hero-image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-floating-card {
+            position: absolute;
+            bottom: 1.3rem;
+            left: 1.3rem;
+            background: rgba(15,23,42,0.92);
+            backdrop-filter: blur(10px);
+            padding: .9rem 1.1rem;
+            border-radius: 1rem;
+            color: #e5e7eb;
+            font-size: .8rem;
+            max-width: 78%;
+            border: 1px solid rgba(148,163,184,0.4);
+        }
+
+        .hero-floating-card i {
+            color: var(--accent);
+            margin-right: .4rem;
+        }
+
+        .hero-parallax {
+            position: absolute;
+            inset: 0;
+            background-image: url("[images.pexels.com](https://images.pexels.com/photos/325229/pexels-photo-325229.jpeg?auto=compress&cs=tinysrgb&w=1600)");
+            background-size: cover;
+            background-position: center;
+            opacity: 0.13;
+            transform: translateY(0);
+            will-change: transform;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: .4rem;
+        }
+
+        .section-subtitle {
+            color: #6b7280;
+            max-width: 640px;
+        }
+
+        body.dark-mode .section-subtitle {
+            color: #9ca3af;
+        }
+
+        /* Cards */
+        .card-custom {
+            border-radius: 1.25rem;
+            border: 1px solid rgba(15,23,42,0.06);
+            box-shadow: 0 18px 40px rgba(15,23,42,0.08);
+            transition: transform .3s ease, box-shadow .3s ease, border .3s ease, background-color .3s ease;
+            background-color: #ffffff;
+        }
+
+        body.dark-mode .card-custom {
+            background-color: #020617;
+            border-color: rgba(148,163,184,0.18);
+            box-shadow: 0 16px 35px rgba(15,23,42,0.9);
+        }
+
+        .card-custom:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 52px rgba(15,23,42,0.16);
+            border-color: rgba(10,46,93,0.3);
+        }
+
+        .icon-circle {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(10,46,93,0.08);
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        body.dark-mode .icon-circle {
+            background-color: rgba(15,23,42,0.9);
+            color: var(--accent);
+        }
+
+        /* Program Studi */
+        .program-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .program-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10,46,93,0.04), rgba(244,180,0,0.08));
+            opacity: 0;
+            transition: opacity .3s ease;
+        }
+
+        .program-card:hover::after {
+            opacity: 1;
+        }
+
+        .program-card h5 {
+            margin-bottom: .5rem;
+        }
+
+        /* Fasilitas */
+        .facility-thumb {
+            border-radius: 1rem;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            max-height: 190px;
+        }
+
+        .facility-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s ease;
+        }
+
+        .facility-card:hover .facility-thumb img {
+            transform: scale(1.08);
+        }
+
+        /* Statistik */
+        #stats {
+            background: linear-gradient(135deg, #0A2E5D, #020b19);
+            color: #f9fafb;
+        }
+
+        .stat-box {
+            padding: 20px;
+            border-radius: 1rem;
+            background: rgba(15,23,42,0.6);
+            border: 1px solid rgba(148,163,184,0.3);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fef9c3;
+        }
+
+        .stat-label {
+            font-size: .9rem;
+            letter-spacing: .03em;
+            text-transform: uppercase;
+            color: #cbd5f5;
+        }
+
+        /* Kontak */
+        .contact-info i {
+            color: var(--accent);
+            font-size: 1.3rem;
+            width: 2.2rem;
+        }
+
+        .contact-info h6 {
+            margin-bottom: .15rem;
+            font-weight: 600;
+        }
+
+        iframe {
+            border-radius: 1.25rem;
+            border: none;
+            min-height: 280px;
+        }
+
+        /* Footer */
+        footer {
+            background: #020b19;
+            color: #e5e7eb;
+            padding-top: 40px;
+        }
+
+        footer a {
+            color: #9ca3af;
+            font-size: .9rem;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 2.2rem;
+            height: 2.2rem;
+            justify-content: center;
+            align-items: center;
+            border-radius: 999px;
+            background-color: rgba(15,23,42,0.9);
+            color: #e5e7eb;
+            transition: background .3s ease, color .3s ease, transform .3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent);
+            color: #1f2933;
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(148,163,184,0.3);
+            margin-top: 30px;
+            padding: 15px 0;
+            font-size: .85rem;
+            color: #9ca3af;
+        }
+
+        /* Back to top */
+        #backToTop {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, var(--accent), #ffd75a);
+            color: #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 30px rgba(15,23,42,0.45);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .3s ease, transform .3s ease, visibility .3s ease;
+            z-index: 999;
+        }
+
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #backToTop:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 991.98px) {
+            #hero {
+                padding-top: 96px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            .hero-subtitle {
+                font-size: .98rem;
+            }
+            .hero-image-card {
+                margin-top: 40px;
+            }
+        }
+
+        body.dark-mode {
+            --bg-section: #020617;
+        }
+
+        body.dark-mode section {
+            background-color: transparent;
+        }
+
+        body.dark-mode #stats {
+            background: radial-gradient(circle at top, rgba(244,180,0,0.16), transparent 60%),
+            linear-gradient(135deg, #020617, #020b19);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loader">
+    <div class="mb-3 loader-logo">
+        <i class="fa-solid fa-bolt me-2 text-warning"></i>Teknik Elektro UNSRAT
+    </div>
+    <div class="spinner-border text-light" role="status"></div>
+    <div class="mt-3 small text-light-50">Memuat pengalaman digital terbaik...</div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+    <div class="container py-2">
+        <a class="navbar-brand d-flex align-items-center" href="#hero">
+            <span class="me-2 p-2 rounded-circle bg-light">
+                <i class="fa-solid fa-bolt text-warning"></i>
+            </span>
+            <span>
+                Teknik Elektro<br>
+                <small class="text-warning fw-normal">Universitas Sam Ratulangi</small>
+            </span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars text-light"></i>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav mb-2 mb-lg-0 me-lg-3">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#hero">Beranda</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#profil">Profil</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#program-studi">Program Studi</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#fasilitas">Fasilitas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#kontak">Kontak</a>
+                </li>
+            </ul>
+
+            <button id="darkToggle" class="toggle-dark ms-lg-2 mt-3 mt-lg-0">
+                <i class="fa-solid fa-moon"></i>
+                <span class="d-none d-md-inline">Dark Mode</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<header id="hero">
+    <div class="hero-parallax" id="heroParallax"></div>
+    <div class="container hero-inner">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="hero-badge mb-3">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Fakultas Teknik - Universitas Sam Ratulangi</span>
+                </div>
+                <h1 class="hero-title mb-3">
+                    Jurusan Teknik Elektro<br>Universitas Sam Ratulangi
+                </h1>
+                <p class="hero-subtitle mb-4">
+                    <em>Mencetak Insinyur Unggul, Inovatif, dan Berdaya Saing Global</em>.
+                    Berkontribusi pada pengembangan teknologi energi, elektronika, telekomunikasi,
+                    dan informatika untuk menjawab tantangan era digital.
+                </p>
+                <div class="hero-buttons d-flex flex-wrap gap-3">
+                    <a href="#profil" class="btn btn-primary-custom">
+                        <i class="fa-solid fa-circle-info me-2"></i>Profil Jurusan
+                    </a>
+                    <a href="#kontak" class="btn btn-outline-custom">
+                        <i class="fa-solid fa-phone-volume me-2"></i>Hubungi Kami
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 mt-5 mt-lg-0" data-aos="fade-left">
+                <div class="hero-image-card">
+                    <!-- Foto kampus 1 -->
+                    <img src="[chat.openai.com](https://chat.openai.com/_next/image?url=https%3A%2F%2Fs3.bmp.ovh%2Fimgs%2F2024%2F09%2F09%2Fexample1.jpg&w=1920&q=80)"
+                         alt="Gedung Fakultas Teknik UNSRAT">
+                    <!-- Catatan: ganti URL di atas dengan URL langsung gambar Anda jika diperlukan -->
+
+                    <div class="hero-floating-card">
+                        <div class="d-flex align-items-center mb-1">
+                            <i class="fa-solid fa-building-columns me-1"></i>
+                            <span class="fw-semibold small">Fakultas Teknik UNSRAT</span>
+                        </div>
+                        <div class="small">
+                            Lingkungan belajar hijau, suasana kolaboratif, dan fasilitas laboratorium modern
+                            untuk mendukung kegiatan pendidikan, penelitian, dan pengabdian masyarakat.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Profil / Tentang Jurusan -->
+<section id="profil">
+    <div class="container">
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-7" data-aos="fade-right">
+                <h2 class="section-title">Tentang Jurusan Teknik Elektro</h2>
+                <p class="section-subtitle">
+                    Jurusan Teknik Elektro Universitas Sam Ratulangi (UNSRAT) merupakan salah satu
+                    jurusan strategis di Fakultas Teknik yang berfokus pada pengembangan ilmu
+                    ketenagalistrikan, elektronika, telekomunikasi, sistem kontrol, dan informatika
+                    untuk mendukung pembangunan nasional dan kawasan timur Indonesia.
+                </p>
+            </div>
+            <div class="col-lg-5 mt-4 mt-lg-0" data-aos="fade-left">
+                <div class="card-custom">
+                    <!-- Foto kampus 2 -->
+                    <img src="[chat.openai.com](https://chat.openai.com/_next/image?url=https%3A%2F%2Fs3.bmp.ovh%2Fimgs%2F2024%2F09%2F09%2Fexample2.jpg&w=1920&q=80)"
+                         alt="Suasana gedung perkuliahan Teknik Elektro UNSRAT" class="w-100 rounded-4">
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Sejarah -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up">
+                <div class="card-custom h-100 p-4">
+                    <div class="icon-circle mb-3">
+                        <i class="fa-solid fa-timeline"></i>
+                    </div>
+                    <h5 class="fw-semibold mb-2">Sejarah Singkat</h5>
+                    <p class="small mb-0">
+                        Berdiri sebagai bagian dari Fakultas Teknik UNSRAT, Jurusan Teknik Elektro
+                        berkembang pesat seiring kebutuhan insinyur elektro di kawasan Indonesia
+                        timur. Kurikulum terus diperbarui agar selaras dengan perkembangan industri
+                        4.0 dan transformasi digital.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Visi -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="50">
+                <div class="card-custom h-100 p-4">
+                    <div class="icon-circle mb-3">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <h5 class="fw-semibold mb-2">Visi</h5>
+                    <p class="small mb-0">
+                        Menjadi jurusan unggul di bidang Teknik Elektro dan Informatika yang
+                        berdaya saing global, berkarakter, dan berkontribusi nyata bagi
+                        pembangunan berkelanjutan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Misi -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-custom h-100 p-4">
+                    <div class="icon-circle mb-3">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h5 class="fw-semibold mb-2">Misi</h5>
+                    <ul class="small ps-3 mb-0">
+                        <li>Menyelenggarakan pendidikan berkualitas dan berorientasi industri.</li>
+                        <li>Mengembangkan penelitian inovatif di bidang elektro dan informatika.</li>
+                        <li>Melaksanakan pengabdian kepada masyarakat berbasis teknologi.</li>
+                        <li>Membangun jejaring dengan dunia usaha, pemerintah, dan alumni.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Keunggulan -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+                <div class="card-custom h-100 p-4">
+                    <div class="icon-circle mb-3">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <h5 class="fw-semibold mb-2">Keunggulan Jurusan</h5>
+                    <ul class="small ps-3 mb-0">
+                        <li>Dosen berpengalaman dan berkualifikasi tinggi.</li>
+                        <li>Laboratorium lengkap mendukung praktikum dan riset.</li>
+                        <li>Kolaborasi riset dengan industri dan institusi internasional.</li>
+                        <li>Lingkungan belajar hijau dan kondusif di kampus UNSRAT.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Program Studi -->
+<section id="program-studi">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Program Studi</h2>
+            <p class="section-subtitle mx-auto">
+                Jurusan Teknik Elektro UNSRAT menaungi program studi yang dirancang untuk menjawab
+                kebutuhan tenaga ahli di bidang ketenagalistrikan, elektronika, telekomunikasi,
+                informatika, dan teknologi digital masa depan.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6" data-aos="fade-right">
+                <div class="card-custom program-card h-100 p-4">
+                    <div class="d-flex align-items-start">
+                        <div class="icon-circle me-3">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-semibold">Teknik Elektro</h5>
+                            <p class="small mb-2 text-muted">
+                                Sarjana Teknik (S.T.) - Terakreditasi.
+                            </p>
+                            <p class="small mb-0">
+                                Fokus pada <strong>sistem tenaga listrik</strong>, <strong>elektronika</strong>,
+                                <strong>telekomunikasi</strong>, dan <strong>sistem kontrol</strong>.
+                                Mahasiswa dibekali kemampuan perancangan, analisis, dan implementasi
+                                sistem kelistrikan dan elektronika yang efisien, handal, dan ramah
+                                lingkungan, serta siap bekerja di industri energi, manufaktur,
+                                otomasi, hingga sektor telekomunikasi.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 d-flex flex-wrap gap-2 small">
+                        <span class="badge rounded-pill text-bg-primary">
+                            Sistem Tenaga
+                        </span>
+                        <span class="badge rounded-pill text-bg-warning text-dark">
+                            Elektronika & Instrumentasi
+                        </span>
+                        <span class="badge rounded-pill text-bg-secondary">
+                            Telekomunikasi
+                        </span>
+                        <span class="badge rounded-pill text-bg-info text-dark">
+                            Kontrol & Otomasi
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-left">
+                <div class="card-custom program-card h-100 p-4">
+                    <div class="d-flex align-items-start">
+                        <div class="icon-circle me-3">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-semibold">Teknik Informatika</h5>
+                            <p class="small mb-2 text-muted">
+                                Sarjana Komputer (S.Kom.) - Terakreditasi.
+                            </p>
+                            <p class="small mb-0">
+                                Menekankan pada <strong>pengembangan perangkat lunak</strong>,
+                                <strong>kecerdasan buatan</strong>, <strong>jaringan komputer</strong>,
+                                dan <strong>teknologi digital</strong>. Lulusan disiapkan sebagai
+                                pengembang solusi digital inovatif yang mampu membangun aplikasi,
+                                sistem informasi, layanan cloud, dan produk berbasis AI untuk berbagai
+                                sektor industri.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-4 d-flex flex-wrap gap-2 small">
+                        <span class="badge rounded-pill text-bg-primary">
+                            Rekayasa Perangkat Lunak
+                        </span>
+                        <span class="badge rounded-pill text-bg-success">
+                            Kecerdasan Buatan
+                        </span>
+                        <span class="badge rounded-pill text-bg-dark">
+                            Jaringan & Keamanan
+                        </span>
+                        <span class="badge rounded-pill text-bg-warning text-dark">
+                            Teknologi Digital
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Fasilitas -->
+<section id="fasilitas">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title">Fasilitas</h2>
+            <p class="section-subtitle mx-auto">
+                Fasilitas laboratorium dan ruang belajar dirancang untuk mendukung proses
+                pembelajaran berbasis praktik, penelitian, dan inovasi mahasiswa Teknik Elektro.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Elektronika -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up">
+                <div class="card-custom facility-card h-100 p-3 pb-4">
+                    <div class="facility-thumb">
+                        <!-- Foto kampus 3 atau gambar lab -->
+                        <img src="[chat.openai.com](https://chat.openai.com/_next/image?url=https%3A%2F%2Fs3.bmp.ovh%2Fimgs%2F2024%2F09%2F09%2Fexample3.jpg&w=1920&q=80)"
+                             alt="Laboratorium Elektronika">
+                    </div>
+                    <div class="px-1">
+                        <div class="icon-circle mb-2">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h6 class="fw-semibold">Laboratorium Elektronika</h6>
+                        <p class="small mb-0">
+                            Dilengkapi peralatan rangkaian analog, digital, mikrokontroler, dan
+                            sistem tertanam untuk praktikum dan pengembangan produk elektronik.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sistem Tenaga -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="50">
+                <div class="card-custom facility-card h-100 p-3 pb-4">
+                    <div class="facility-thumb">
+                        <img src="[images.pexels.com](https://images.pexels.com/photos/799791/pexels-photo-799791.jpeg?auto=compress&cs=tinysrgb&w=1600)"
+                             alt="Laboratorium Sistem Tenaga">
+                    </div>
+                    <div class="px-1">
+                        <div class="icon-circle mb-2">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h6 class="fw-semibold">Laboratorium Sistem Tenaga</h6>
+                        <p class="small mb-0">
+                            Fasilitas simulasi dan pengujian sistem transmisi, distribusi, proteksi,
+                            dan pembangkitan energi listrik skala laboratorium.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Telekomunikasi -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-custom facility-card h-100 p-3 pb-4">
+                    <div class="facility-thumb">
+                        <img src="[images.pexels.com](https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&cs=tinysrgb&w=1600)"
+                             alt="Laboratorium Telekomunikasi">
+                    </div>
+                    <div class="px-1">
+                        <div class="icon-circle mb-2">
+                            <i class="fa-solid fa-tower-cell"></i>
+                        </div>
+                        <h6 class="fw-semibold">Laboratorium Telekomunikasi</h6>
+                        <p class="small mb-0">
+                            Menyediakan perangkat dan software untuk eksperimen sistem komunikasi
+                            analog, digital, jaringan nirkabel, dan teknologi 5G.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Komputer -->
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+                <div class="card-custom facility-card h-100 p-3 pb-4">
+                    <div class="facility-thumb">
+                        <img src="[images.pexels.com](https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=1600)"
+                             alt="Laboratorium Komputer">
+                    </div>
+                    <div class="px-1">
+                        <div class="icon-circle mb-2">
+                            <i class="fa-solid fa-computer"></i>
+                        </div>
+                        <h6 class="fw-semibold">Laboratorium Komputer</h6>
+                        <p class="small mb-0">
+                            Laboratorium pemrograman, jaringan komputer, keamanan siber, dan
+                            pengembangan aplikasi dengan dukungan perangkat lunak terkini.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistik Jurusan -->
+<section id="stats">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h2 class="section-title text-light">Statistik Jurusan</h2>
+            <p class="section-subtitle mx-auto text-light">
+                Pertumbuhan Jurusan Teknik Elektro UNSRAT tercermin melalui jumlah mahasiswa,
+                tenaga pengajar, laboratorium, dan jejaring alumni yang terus berkembang.
+            </p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-6 col-lg-3" data-aos="zoom-in">
+                <div class="stat-box">
+                    <div class="stat-number" data-target="1000">0</div>
+                    <div class="stat-label mt-1">Mahasiswa Aktif</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="50">
+                <div class="stat-box">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label mt-1">Dosen & Tenaga Pengajar</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                <div class="stat-box">
+                    <div class="stat-number" data-target="10">0</div>
+                    <div class="stat-label mt-1">Laboratorium</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="150">
+                <div class="stat-box">
+                    <div class="stat-number" data-target="500">0</div>
+                    <div class="stat-label mt-1">Alumni</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Kontak -->
+<section id="kontak">
+    <div class="container">
+        <div class="row align-items-start g-4">
+            <div class="col-lg-6" data-aos="fade-right">
+                <h2 class="section-title">Kontak Jurusan</h2>
+                <p class="section-subtitle">
+                    Untuk informasi lebih lanjut mengenai pendaftaran, kurikulum, kerja sama,
+                    atau kegiatan akademik lainnya, silakan hubungi kami melalui kontak berikut.
+                </p>
+
+                <div class="contact-info mt-4">
+                    <div class="d-flex mb-3">
+                        <i class="fa-solid fa-location-dot mt-1"></i>
+                        <div>
+                            <h6>Alamat</h6>
+                            <p class="small mb-0">
+                                Fakultas Teknik, Universitas Sam Ratulangi<br>
+                                Jl. Kampus UNSRAT, Manado, Sulawesi Utara, Indonesia
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-3">
+                        <i class="fa-solid fa-phone mt-1"></i>
+                        <div>
+                            <h6>Telepon</h6>
+                            <p class="small mb-0">
+                                +62 (431) 000 000<br>
+                                <span class="text-muted">Jam layanan: Senin - Jumat, 08.00 - 16.00 WITA</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-3">
+                        <i class="fa-solid fa-envelope mt-1"></i>
+                        <div>
+                            <h6>Email</h6>
+                            <p class="small mb-0">
+                                <a href="mailto:teknik.elektro@unsrat.ac.id">teknik.elektro@unsrat.ac.id</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-3">
+                        <i class="fa-solid fa-share-nodes mt-1"></i>
+                        <div>
+                            <h6>Media Sosial</h6>
+                            <p class="small mb-0">
+                                Instagram, Facebook, dan YouTube resmi Jurusan Teknik Elektro UNSRAT
+                                digunakan untuk berbagi informasi kegiatan akademik dan kemahasiswaan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                    <a href="#" class="btn btn-primary-custom btn-sm">
+                        <i class="fa-solid fa-file-lines me-2"></i>Unduh Brosur
+                    </a>
+                    <a href="mailto:teknik.elektro@unsrat.ac.id" class="btn btn-outline-custom btn-sm">
+                        <i class="fa-solid fa-paper-plane me-2"></i>Kirim Email
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="card-custom p-3 h-100">
+                    <div class="ratio ratio-4x3">
+                        <!-- Google Maps UNSRAT (bisa disesuaikan) -->
+                        <iframe
+                                src="[google.com](https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7975.811359818801!2d124.835147!3d1.4574138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3287744c8f3deeb1%3A0x8ed07bebf0ee22a3!2sUniversitas%20Sam%20Ratulangi!5e0!3m2!1sid!2sid!4v1700000000000)"
+                                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <p class="small text-muted mt-2 mb-0">
+                        Titik lokasi pada peta bersifat indikatif dan dapat diperbarui sesuai
+                        koordinat resmi Jurusan Teknik Elektro UNSRAT.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-md-5">
+                <div class="d-flex align-items-center mb-3">
+                    <span class="me-2 p-2 rounded-circle bg-light">
+                        <i class="fa-solid fa-bolt text-warning"></i>
+                    </span>
+                    <div>
+                        <h5 class="mb-0">Jurusan Teknik Elektro</h5>
+                        <small>Fakultas Teknik, Universitas Sam Ratulangi</small>
+                    </div>
+                </div>
+                <p class="small mb-3">
+                    Bergerak di garis depan inovasi teknologi untuk mendukung pembangunan
+                    berkelanjutan, kesiapan energi, dan transformasi digital di Indonesia.
+                </p>
+                <div class="social-icons d-flex gap-2">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="fw-semibold mb-3">Tautan Cepat</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-1"><a href="#hero">Beranda</a></li>
+                    <li class="mb-1"><a href="#profil">Profil Jurusan</a></li>
+                    <li class="mb-1"><a href="#program-studi">Program Studi</a></li>
+                    <li class="mb-1"><a href="#fasilitas">Fasilitas</a></li>
+                    <li class="mb-1"><a href="#kontak">Kontak</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4">
+                <h6 class="fw-semibold mb-3">Informasi Singkat</h6>
+                <ul class="list-unstyled small mb-0">
+                    <li class="mb-1">
+                        <i class="fa-solid fa-clock me-1"></i> Layanan administrasi: 08.00 – 16.00 WITA
+                    </li>
+                    <li class="mb-1">
+                        <i class="fa-solid fa-globe me-1"></i> Website UNSRAT: <a href="[unsrat.ac.id](https://unsrat.ac.id)" target="_blank">unsrat.ac.id</a>
+                    </li>
+                    <li class="mb-1">
+                        <i class="fa-solid fa-envelope-open-text me-1"></i> Akademik: akademik.elektro@unsrat.ac.id
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom mt-4 text-center">
+            <span>
+                &copy; <span id="year"></span> Jurusan Teknik Elektro, Fakultas Teknik, Universitas Sam Ratulangi.
+                All Rights Reserved.
+            </span>
+        </div>
+    </div>
+</footer>
+
+<!-- Back To Top -->
+<button id="backToTop" aria-label="Kembali ke atas">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- JS -->
+<script src="[cdn.jsdelivr.net](https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js)"></script>
+<script src="[cdnjs.cloudflare.com](https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js)"></script>
+
+<script>
+    // Loading screen
+    window.addEventListener('load', function () {
+        const loader = document.getElementById('loader');
+        setTimeout(() => {
+            loader.style.opacity = '0';
+            loader.style.pointerEvents = 'none';
+            setTimeout(() => loader.remove(), 400);
+        }, 600);
+    });
+
+    // AOS init
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 80
+    });
+
+    // Smooth scroll for navbar links
+    document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
+        link.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href');
+            if (targetId.startsWith('#')) {
+                e.preventDefault();
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Back to top button
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            backToTop.classList.add('show');
+        } else {
+            backToTop.classList.remove('show');
+        }
+    });
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+
+    // Dark mode toggle
+    const darkToggle = document.getElementById('darkToggle');
+    const prefersDark = window.matchMedia &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    function setDarkMode(enabled) {
+        if (enabled) {
+            document.body.classList.add('dark-mode');
+            darkToggle.innerHTML = '<i class="fa-solid fa-sun"></i><span class="d-none d-md-inline">Light Mode</span>';
+            localStorage.setItem('te-elektro-theme', 'dark');
+        } else {
+            document.body.classList.remove('dark-mode');
+            darkToggle.innerHTML = '<i class="fa-solid fa-moon"></i><span class="d-none d-md-inline">Dark Mode</span>';
+            localStorage.setItem('te-elektro-theme', 'light');
+        }
+    }
+
+    const storedTheme = localStorage.getItem('te-elektro-theme');
+    if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+        setDarkMode(true);
+    }
+
+    darkToggle.addEventListener('click', () => {
+        setDarkMode(!document.body.classList.contains('dark-mode'));
+    });
+
+    // Hero parallax effect
+    const heroParallax = document.getElementById('heroParallax');
+    window.addEventListener('scroll', () => {
+        const scrolled = window.scrollY;
+        heroParallax.style.transform = 'translateY(' + scrolled * 0.3 + 'px)';
+    });
+
+    // Statistik counter
+    const counters = document.querySelectorAll('.stat-number');
+    let counterStarted = false;
+
+    function animateCounters() {
+        if (counterStarted) return;
+        const statsSection = document.getElementById('stats');
+        const rect = statsSection.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+            counterStarted = true;
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const plus = counter.textContent.includes('+');
+                const duration = 1800;
+                const startTime = performance.now();
+
+                function update(now) {
+                    const progress = Math.min((now - startTime) / duration, 1);
+                    const value = Math.floor(progress * target);
+                    counter.textContent = value.toLocaleString('id-ID') + (target >= 100 ? '+' : '');
+                    if (progress < 1) requestAnimationFrame(update);
+                }
+                requestAnimationFrame(update);
+            });
+        }
+    }
+
+    window.addEventListener('scroll', animateCounters);
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
